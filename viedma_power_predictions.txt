@@ -1,0 +1,51 @@
+VIEDMA BENCH POWER predictions, written 2026-10-25 before viedma_power.py was ever run (no smoke test, no partial run).
+
+NOT BLIND, plainly.  Before writing these I did rough hand arithmetic (Fisher information of a probit in beta and a, binomial
+tail sums for the readout, expected drift log-likelihood ratios) using the cell lists in viedma_power.py.  So P2-P9 are
+predictions of a Monte Carlo from a back-of-envelope, not discoveries.  The real tests are whether the full fit (profile
+likelihood on a 160 x 127 grid, crystal-count error, mixing error, unfinished runs) behaves like the arithmetic, and the
+WORKS verdicts (P10, P11), which decide which run plan goes into journals/viedma_plan.md.
+
+ALREADY KNOWN (earlier sessions, not re-derived): viedma_sim.py a = 0.565 (0.505-0.629), N = 250 to 1,024,000;
+viedma_big.log a(256,000) = 0.530; blind_lab.py C1 (Choi et al. 2024): N_eff = 34 (12-76) against 100-400 starting crystals,
+read as a about 0.17-0.33 per starting crystal.
+
+SETUP (fixed in viedma_power.py, not changed after this file is hashed except for a crash fix, which would be logged here)
+  Truth: P(initial majority wins) = Phi(a eps sqrt(N0) (N/N0)^beta + hand*delta), N0 = 25,000.  beta 0.5 = the sqrt(N) rule;
+  beta 0 = a fixed number of deciders.  Drift: P = (1+eps)/2.
+  Noise: 5% of runs unfinished; 5% relative error on each mixed excess; 20% (log) error on crystals per mg, one per sieve
+  fraction per experiment; a run is scored only if >= 91 of 100 counted crystals are one hand, with misread rate m.
+  Designs, same run budgets in pairs (Delta = eps sqrt(N), N = 6,000 / 25,000 / 100,000 mass series and 3,200 / 230,000 size
+  series):
+    PLAN_MIN   mass Delta {0, 1, 2}, size {1, 2}, 6 reps = 78 runs     PLAN_FULL  mass {0, 0.5, 1, 2}, size {0.5, 1, 2}, 8 reps = 144
+    WIDE_MIN   mass Delta {0, 2, 4}, size {2, 4}, 6 reps = 78 runs     WIDE_FULL  mass {0, 1.5, 3, 6}, size {1.5, 3, 6}, 8 reps = 144
+  R = 2000 simulated experiments per scenario.
+
+A DESIGN "WORKS" (fixed now) if, at misread m = 0.05 and no hidden bias, all four hold:
+  W1  P(beta 95% CI excludes 0 and includes 0.5) >= 0.80 when a = 0.565 (sim) AND when a = 0.25 (Choi-like)
+  W2  when beta = 0 (a = 0.565): P(CI includes 0 and excludes 0.5) >= 0.80, and P(the sqrt(N) pattern) <= 0.05
+  W3  drift rejected at 100:1 likelihood ratio in >= 90% of experiments when a = 0.565 AND when a = 0.25
+  W4  share of runs not scored <= 15% (a = 0.565)
+
+PREDICTIONS
+  P1  PLAN_FULL, a = 0.565, beta = 0.5, m = 0.02: median fitted beta in 0.45-0.55 and median a (at beta 0.5) in 0.52-0.61.
+      (Checks the fit recovers the truth; the noise is small next to the binomial noise.)
+  P2  PLAN_MIN, a = 0.565: P(sqrt(N) pattern) in 0.75-0.95.  (Hand estimate: SE(beta) about 0.14, power about 0.88.)
+  P3  PLAN_MIN, a = 0.25: P(sqrt(N) pattern) < 0.60.  (SE(beta) about 0.27: the plan's Delta grid is too gentle if Choi is right.)
+  P4  WIDE_MIN, a = 0.25: P(sqrt(N) pattern) >= 0.70.  (Doubling Delta brings SE(beta) to about 0.15.)
+  P5  beta = 0 truth: P(sqrt(N) pattern) <= 0.06 in every design, and PLAN_MIN P(fixed-fraction pattern) >= 0.70.
+  P6  Drift rejected in >= 90% of experiments in every design when a = 0.565; in < 50% for PLAN_MIN when a = 0.25;
+      in >= 80% for WIDE_MIN when a = 0.25.
+  P7  PLAN_MIN, a = 0.565: share of runs not scored is 0.045-0.085 at m = 0.02 and at m = 0.05, and 0.28-0.38 at m = 0.08.
+      (The 91-of-100 rule is a cliff between 5% and 8% misreads.)
+  P8  PLAN_FULL: the a CI (beta held at 0.5) excludes 1 in >= 90% of experiments when a = 0.565, and in <= 10% when a = 1.
+  P9  PLAN_MIN Delta = 0 runs (about 17 scored): L-vs-D test p < 0.05 in 1-9% of experiments with no bias, and in < 40% with
+      a hidden bias delta = 0.3 (so the Delta = 0 arm alone cannot catch a modest bias; the mirror L/D design must cancel it).
+  P10 PLAN_MIN and PLAN_FULL do NOT work (they fail W1 at a = 0.25); WIDE_FULL works.
+  P11 WIDE_MIN does not work (expected to fail W2: at beta = 0 its small-N cells saturate near 100% wins).
+  P12 Whole run under 600 s wall time.
+
+WHAT FOLLOWS FROM EACH OUTCOME (fixed now)
+  If P10 and P11 hold: the bench plan becomes WIDE_FULL (144 runs) with WIDE_MIN as a go/no-go first stage, and the Delta grid
+  in viedma_plan.md moves up.  If no design works: the home experiment is not decisive at these budgets and the plan says so.
+  If PLAN_MIN works after all: keep the original grid.  The readout rule needs misreads under 5% (P7), checked in the pilot.
