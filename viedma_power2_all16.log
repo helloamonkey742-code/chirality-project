@@ -1,0 +1,7 @@
+ALL16: 240 runs with Delta > 0
+truth        | fixed-size: back0.5 back0 | fixed-mass: excl0.5
+COUNT_a565   |      0.908  0.028 |      0.075
+MODEL_a565   |      0.906  0.022 |      0.979
+FIXED_a565   |      0.022  0.907 |      0.998
+COUNT_a25    |      0.876  0.031 |      0.067
+MODEL_a25    |      0.877  0.029 |      0.968

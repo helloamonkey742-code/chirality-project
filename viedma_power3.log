@@ -1,0 +1,9 @@
+viedma_power3.py  seed 20261231  R = 2000  N0 = 25000  16 runs per (N, Delta), 240 runs with Delta > 0; misread 0.05, unfinished 0.05
+truth        pilot | fs:back0.5 back0 | fm:below incl0.5 above | driftX | RIGHT_joint
+COUNT_a565   0.192 |      0.884 0.030 |    0.034   0.923 0.043 |  1.000 |    0.817
+COUNT_a25    0.039 |      0.848 0.028 |    0.030   0.937 0.033 |  0.997 |    0.792
+MODEL_a565   0.218 |      0.869 0.030 |    0.972   0.029 0.000 |  1.000 |    0.844
+MODEL_a25    0.047 |      0.857 0.027 |    0.950   0.050 0.000 |  1.000 |    0.825
+FIXED_a565   0.211 |      0.021 0.895 |    0.998   0.002 0.000 |  1.000 |    0.895
+DRIFT        0.007 |      0.039 0.021 |    0.025   0.968 0.007 |  0.025 |    0.976
+pilot = share of experiments in which the pilot rule switched to Delta = 0.5, 1, 2; driftX = share rejecting drift at 100:1; RIGHT_joint = share giving the right joint verdict (see docstring)

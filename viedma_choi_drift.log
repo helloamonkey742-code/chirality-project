@@ -1,0 +1,3 @@
+N =  34 (fitted effective N (one adjustable number)): likelihood ratio Eq.(1) / drift = 64.9
+N = 100 (base prediction, 100 crystals): likelihood ratio Eq.(1) / drift = 1.43
+N = 400 (base prediction, 400 crystals): likelihood ratio Eq.(1) / drift = 1.96e-12

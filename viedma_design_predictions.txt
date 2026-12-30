@@ -1,0 +1,25 @@
+viedma_design_sim.py: predictions written 2026-12-29, before any run of this script.
+Written after the referee checks of 2026-12-29 (review/out/size.py, mism.py, bias.py) had already run
+200-600 runs of arms A (Delta = 2, R_MIN = 0.6) and D below. So A1 and D are replications with new seeds,
+not blind predictions. A2, B and C have not been run in any form.
+
+Model: the viedma_sim.py mechanism, base settings (lambda = 4, S = 2, DT = 0.01, TMAX = 60, sigma_ln = 0.25),
+with two added knobs: a radius scale rho for each form's starting crystals, and R_MIN.
+
+Arms
+A  Size series, same total solid mass as 1000 crystals of rho = 1:
+   rho = 2, 1, 0.5  ->  N0 = 125, 1000, 8000.  A1: Delta = 2.  A2: Delta = 1.  200 runs per cell.
+B  As A1 with R_MIN = 0.3 instead of 0.6.  200 runs per cell.
+C  Mass series of small crystals: rho = 0.5, N0 = 2000 and 8000, Delta = 2.  200 runs per cell.
+D  Size mismatch, equal masses: one form rho = 2 (coarse), the other rho = 0.5 (fine), excess 0 by mass.
+   200 runs, coarse form alternates between the two labels.
+
+Predictions (each scored HELD / FAILED in viedma_design.log)
+P1 (A1)  fitted a falls as N0 rises: a(125) > a(1000) > a(8000), each step outside the other's 95% interval
+         for the 125 vs 8000 pair.
+P2 (A2)  same ordering at Delta = 1, at least a(125) > a(8000) with non-overlapping 95% intervals.
+P3 (A1+A2) effective beta against N0, fitted to P = Phi(a1 * Delta * (N0/1000)^(beta-0.5)), lies between
+         0.05 and 0.40 (neither 0 nor 0.5).
+P4 (B)   with R_MIN = 0.3 the fitted beta is still below 0.45 (the effect is not only the R_MIN cutoff).
+P5 (C)   a(2000) and a(8000) at rho = 0.5 have overlapping 95% intervals (collapse holds when N0 changes by mass).
+P6 (D)   the coarse form wins at least 90% of decided runs.

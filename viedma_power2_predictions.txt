@@ -1,0 +1,19 @@
+viedma_power2.py: predictions written 2026-12-29, before any run of this script.
+Context: viedma_design_sim.py (2026-12-29) found that in the model, changing N by crystal size at fixed mass gives
+beta = 0.13 (95% 0.05-0.20), while changing N by mass at fixed size keeps the collapse. So the registered single-beta
+analysis pools two series that the model says behave differently. This power study analyses them separately.
+
+Series (cells of the registered design, osf.io/3xpq2):
+  fixed-size series: 0.25 mm crystals, 0.25 / 1 / 4 g  (N = 6,000 / 25,000 / 100,000), Delta = 1.5, 3, 6
+  fixed-mass series: 1 g of 0.5 / 0.25 / 0.12 mm      (N = 3,200 / 25,000 / 230,000), Delta = 1.5, 3, 6
+  The 1 g, 0.25 mm cells belong to both series. Each series is fitted on its own: P = Phi(a eps sqrt(N0) (N/N0)^beta),
+  N0 = 25,000, 95% profile-likelihood interval on beta. Same noise model as viedma_power.py (5% misread unless stated).
+Truths: COUNT (beta 0.5 in both series), MODEL (0.5 fixed-size, 0.13 fixed-mass), FIXED (0 in both), each at
+  a = 0.565 and a = 0.25; DRIFT.
+Designs: REG = registered counts (8 runs per cell); SIZE16 = 16 runs per cell for the 0.5 and 0.12 mm cells.
+
+Q1  REG, COUNT and MODEL at a = 0.565: fixed-size series backs beta = 0.5 (interval excludes 0, includes 0.5) in >= 0.80.
+Q2  REG, MODEL at a = 0.565: fixed-mass interval excludes 0.5 in >= 0.60.
+Q3  REG, COUNT at a = 0.565: fixed-mass interval wrongly excludes 0.5 in <= 0.07.
+Q4  SIZE16 raises the Q2 rate by at least 0.10.
+Q5  REG, FIXED at a = 0.565: fixed-size series backs beta = 0 (includes 0, excludes 0.5) in >= 0.80.

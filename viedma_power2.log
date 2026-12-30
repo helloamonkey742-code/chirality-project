@@ -1,0 +1,29 @@
+viedma_power2.py  seed 20261230  R = 2000  N0 = 25000  misread 0.05, unfinished 0.05
+
+=== REG: 120 runs with Delta > 0 (fixed-size and fixed-mass series) ===
+truth        | fixed-size: back0.5 back0  med_b | fixed-mass: excl0.5 incl0.5 med_b  ci_width
+COUNT_a565   |      0.674  0.041   0.50 |        0.075   0.925   0.50    0.48
+MODEL_a565   |      0.662  0.034   0.50 |        0.809   0.191   0.10    0.74
+FIXED_a565   |      0.025  0.699  -0.08 |        0.948   0.052  -0.08    0.88
+COUNT_a25    |      0.587  0.018   0.50 |        0.070   0.930   0.50    0.54
+MODEL_a25    |      0.593  0.029   0.50 |        0.776   0.224   0.10    0.72
+FIXED_a25    |      0.021  0.658  -0.04 |        0.930   0.070  -0.04    0.80
+DRIFT        |      0.021  0.017   0.42 |        0.029   0.972   0.40    1.70
+
+=== SIZE16: 168 runs with Delta > 0 (fixed-size and fixed-mass series) ===
+truth        | fixed-size: back0.5 back0  med_b | fixed-mass: excl0.5 incl0.5 med_b  ci_width
+COUNT_a565   |      0.669  0.030   0.50 |        0.073   0.926   0.50    0.32
+MODEL_a565   |      0.658  0.039   0.50 |        0.984   0.017   0.10    0.50
+FIXED_a565   |      0.019  0.690  -0.06 |        0.999   0.002  -0.06    0.68
+COUNT_a25    |      0.585  0.034   0.50 |        0.062   0.938   0.50    0.36
+MODEL_a25    |      0.605  0.031   0.50 |        0.974   0.026   0.12    0.50
+FIXED_a25    |      0.028  0.652  -0.04 |        0.999   0.002  -0.02    0.60
+DRIFT        |      0.029  0.011   0.46 |        0.029   0.971   0.38    1.44
+
+PREDICTIONS (viedma_power2_predictions.txt)
+  Q1 FAILED
+  Q2 HELD
+  Q3 FAILED
+  Q4 HELD
+  Q5 FAILED
+columns: back0.5 = interval excludes 0 and includes 0.5; back0 = includes 0, excludes 0.5; excl0.5 / incl0.5 = fixed-mass interval excludes / includes 0.5; med_b = median fitted beta
